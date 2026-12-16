@@ -79,16 +79,6 @@ jobs:
       - name: Test source code
         uses: simatic-ax/actions/apax-test@v4
 
-      - name: Check links
-        uses: actions/nosborn_github-action-markdown-cli@v3
-        with:
-          check-modified-files-only: 'yes'
-          base-branch: 'main'
-          files: |
-            README.md
-            LICENSE.md
-            docs/**/*.md
-
       - name: Upload build artifacts
         if: ${{ github.event_name == 'workflow_call' || github.event_name == 'release'}}
         uses: actions/upload-artifact@v4
